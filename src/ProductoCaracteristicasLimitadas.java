@@ -6,14 +6,13 @@ public class ProductoCaracteristicasLimitadas extends ProductoSimple {
         this.limite = limite;
     }
 
-    protected ProductoSimple copiaInicial() {
+    protected ProductoCaracteristicasLimitadas copiaInicial() {
         return new ProductoCaracteristicasLimitadas(getId(), getMarca(), getPrecio(), limite);
     }
 
     public void setCaracteristicas(String ca) {
-        int cantCaract = super.getCaracteristicas().size();
-        if (cantCaract < this.limite) {
-            super.setCaracteristicas(ca);
+        if (getCaracteristicas().size() < this.limite) {
+            setCaracteristicas(ca);
         }
     }
 

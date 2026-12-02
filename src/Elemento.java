@@ -6,7 +6,7 @@ public abstract class Elemento {
 
     public abstract double getPrecio();
     public abstract List<String> getCaracteristicas();
-    public abstract List<Elemento> getCopia(Estrategia e);
+    public abstract Elemento getCopia(Estrategia e);
 
     public boolean cumplePromocion(Estrategia e) {
         return e.cumpleCondicion(this);

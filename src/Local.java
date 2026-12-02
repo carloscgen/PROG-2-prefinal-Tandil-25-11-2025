@@ -16,7 +16,10 @@ public class Local {
         List<Elemento> copias = new ArrayList<>();
 
         for (Elemento producto : productos) {
-            copias.addAll(producto.getCopia(estrategia));
+            Elemento copia = producto.getCopia(estrategia);
+            if (copia != null) {
+                copias.add(copia);
+            }
         }
 
         return copias;

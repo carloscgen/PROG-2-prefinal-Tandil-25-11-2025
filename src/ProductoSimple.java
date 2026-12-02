@@ -15,15 +15,13 @@ public class ProductoSimple extends Elemento {
         return new ProductoSimple(getId(), getMarca(), precio);
     }
 
-    public List<Elemento> getCopia(Estrategia est) {
-        List<Elemento> lista = new ArrayList<>();
-
+    public ProductoSimple getCopia(Estrategia est) {
         if (est.cumpleCondicion(this)) {
             ProductoSimple ps = copiaInicial();
             ps.caracteristicas = new ArrayList<>(this.caracteristicas);
-            lista.add(ps);
+            return ps;
         }
-        return lista;
+        return null;
     }
 
     public void setCaracteristicas(String ca) {

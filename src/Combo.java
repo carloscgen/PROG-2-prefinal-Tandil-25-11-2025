@@ -9,28 +9,29 @@ public class Combo extends Elemento {
         this.elementos = new ArrayList<>();
     }
 
-    public List<Elemento> getCopia(Estrategia est) {
-        List<Elemento> lista = new ArrayList<>();
-        Combo co = new Combo(getId(), getMarca());
+    public Combo getCopiaInicial() {
+        return new Combo(getId(), getMarca());
+    }
+
+    public Elemento getCopia(Estrategia est) {
+        Combo co = getCopiaInicial();
 
         if (est.cumpleCondicion(this)) {
-            lista.add(co);
-            return lista;
+            return co;
         }
 
         for (Elemento elemento : elementos) {
-            List<Elemento> copiasHijo = elemento.getCopia(est);
-
-            for (Elemento copiaHijo : copiasHijo) {
+            Elemento copiaHijo = elemento.getCopia(est);
+            if (copiaHijo != null) {
                 co.addElementos(copiaHijo);
             }
         }
 
-        if (!co.getElementos().isEmpty()) {
-            lista.add(co);
+        if (co.getElementos().isEmpty()) {
+            return null;
         }
 
-        return lista;
+        return co;
     }
 
     public List<Elemento> getElementos() {
