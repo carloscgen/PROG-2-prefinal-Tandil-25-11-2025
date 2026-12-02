@@ -3,12 +3,12 @@ public abstract class Estrategia {
 
     public abstract double calcular(Elemento e);
 
-    public boolean cumpleCondicion(Elemento e) {
-        return c.cumple(e);
-    }
-
     public Estrategia(Condicion c) {
         this.c = c;
+    }
+
+    public boolean cumpleCondicion(Elemento e) {
+        return c.cumple(e);
     }
 
     public Condicion getCondicion() {
