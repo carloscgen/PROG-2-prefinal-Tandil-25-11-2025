@@ -46,10 +46,8 @@ public class Combo extends Elemento {
     public double getPrecio() {
         double total = 0;
 
-        if (!elementos.isEmpty()) {
-            for (Elemento elemento : elementos) {
-                total += elemento.getPrecio();
-            }
+        for (Elemento elemento : elementos) {
+            total += elemento.getPrecio();
         }
         return total;
     }
