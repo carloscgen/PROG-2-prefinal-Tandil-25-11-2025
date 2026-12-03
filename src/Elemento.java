@@ -6,10 +6,10 @@ public abstract class Elemento {
 
     public abstract double getPrecio();
     public abstract List<String> getCaracteristicas();
-    public abstract Elemento getCopia(Estrategia e);
+    public abstract Elemento getCopia(Promocion promocion);
 
-    public boolean cumplePromocion(Estrategia e) {
-        return e.cumpleCondicion(this);
+    public boolean cumplePromocion(Promocion promocion) {
+        return promocion.cumple(this);
     }
 
     public Elemento(int id, String marca) {

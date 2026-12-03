@@ -4,19 +4,19 @@ import java.util.List;
 public class Local {
     private String nombre;
     private List<Elemento> productos;
-    private Estrategia estrategia;
+    private Promocion promocion;
 
-    public Local(String nombre, Estrategia estrategia) {
+    public Local(String nombre, Promocion promocion) {
         this.nombre = nombre;
         this.productos = new ArrayList<>();
-        this.estrategia = estrategia;
+        this.promocion = promocion;
     }
 
     public List<Elemento> copiaProductos() {
         List<Elemento> copias = new ArrayList<>();
 
         for (Elemento producto : productos) {
-            Elemento copia = producto.getCopia(estrategia);
+            Elemento copia = producto.getCopia(promocion);
             if (copia != null) {
                 copias.add(copia);
             }
@@ -35,7 +35,7 @@ public class Local {
     }
 
     public double precioProductoPromocion(Elemento e) {
-        double valorFinalProducto = e.getPrecio() - estrategia.calcular(e);
+        double valorFinalProducto = e.getPrecio() - promocion.calcular(e);
         if (valorFinalProducto > 0) {
             return valorFinalProducto;
         }
@@ -43,15 +43,15 @@ public class Local {
     }
 
     public boolean estaEnPromocion(Elemento e) {
-        return e.cumplePromocion(estrategia) && pertenece(e);
+        return e.cumplePromocion(promocion) && pertenece(e);
     }
 
-    public void setEstrategia(Estrategia e) {
-        this.estrategia = e;
+    public void setPromocion(Promocion promocion) {
+        this.promocion = promocion;
     }
 
-    public Estrategia getEstrategia() {
-        return this.estrategia;
+    public Promocion getPromocion() {
+        return this.promocion;
     }
 
     public List<Elemento> getProductos() {

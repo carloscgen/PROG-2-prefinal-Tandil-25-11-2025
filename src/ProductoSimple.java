@@ -15,8 +15,8 @@ public class ProductoSimple extends Elemento {
         return new ProductoSimple(getId(), getMarca(), precio);
     }
 
-    public ProductoSimple getCopia(Estrategia est) {
-        if (est.cumpleCondicion(this)) {
+    public ProductoSimple getCopia(Promocion promocion) {
+        if (promocion.cumple(this)) {
             ProductoSimple ps = copiaInicial();
             ps.caracteristicas = new ArrayList<>(this.caracteristicas);
             return ps;

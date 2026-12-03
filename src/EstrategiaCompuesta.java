@@ -1,18 +1,13 @@
-public class EstrategiaCompuesta extends Estrategia{
-    Estrategia e1;
-    Estrategia e2;
+public class EstrategiaCompuesta extends Estrategia {
+    private Promocion primera;
+    private Promocion segunda;
 
-    public EstrategiaCompuesta(Condicion c, Estrategia e1, Estrategia e2) {
-        super(c);
-        this.e1 = e1;
-        this.e2 = e2;
+    public EstrategiaCompuesta(Promocion primera, Promocion segunda) {
+        this.primera = primera;
+        this.segunda = segunda;
     }
 
-    public double calcular(Elemento el) {
-        if(cumpleCondicion(el)) {
-            return e1.calcular(el) + e2.calcular(el);
-        }
-        return 0;
+    public double calcular(Elemento e) {
+        return primera.calcular(e) + segunda.calcular(e);
     }
-
 }

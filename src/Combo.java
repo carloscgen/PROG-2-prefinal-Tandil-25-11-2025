@@ -13,15 +13,15 @@ public class Combo extends Elemento {
         return new Combo(getId(), getMarca());
     }
 
-    public Elemento getCopia(Estrategia est) {
+    public Elemento getCopia(Promocion promocion) {
         Combo co = getCopiaInicial();
 
-        if (est.cumpleCondicion(this)) {
+        if (promocion.cumple(this)) {
             return co;
         }
 
         for (Elemento elemento : elementos) {
-            Elemento copiaHijo = elemento.getCopia(est);
+            Elemento copiaHijo = elemento.getCopia(promocion);
             if (copiaHijo != null) {
                 co.addElementos(copiaHijo);
             }

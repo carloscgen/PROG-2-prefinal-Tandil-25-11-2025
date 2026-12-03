@@ -1,14 +1,11 @@
 public class EstrategiaMontoCaracteristica extends EstrategiaMonto {
 
-    public EstrategiaMontoCaracteristica(double valor, Condicion c) {
-        super(valor, c);
+    public EstrategiaMontoCaracteristica(double valor) {
+        super(valor);
     }
 
     public double calcular(Elemento e) {
-        if (cumpleCondicion(e)) {
-            return super.getValor() * e.getCaracteristicas().size();
-        }
-        return 0;
+        return super.getValor() * e.getCaracteristicas().size();
     }
 
 }
